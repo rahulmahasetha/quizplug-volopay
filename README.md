@@ -2,6 +2,8 @@
 
 **Your Claude writes the quiz. QuizPlug runs the class.**
 
+**Live app:** [https://quizplug-volopay.vercel.app](https://quizplug-volopay.vercel.app/)
+
 QuizPlug is a lightweight quiz platform built for teachers who already use Claude. Instead of building yet another AI wrapper with its own API keys and billing, QuizPlug connects directly to the teacher's own Claude account over MCP (Model Context Protocol).
 
 You ask Claude to draft a quiz, Claude saves it straight into QuizPlug, you review or tweak it in the browser, share the link with your students, and they get instant grading with explanations. Afterwards, you can ask Claude to pull the class results and break down what students struggled with.
@@ -102,7 +104,7 @@ schema.sql             Database tables (users, quizzes, submissions)
 
 ## Connecting to Claude
 
-1. Sign in to QuizPlug and copy your personal MCP URL from the dashboard.
+1. Sign in at [quizplug-volopay.vercel.app](https://quizplug-volopay.vercel.app/) (or your own deployment) and copy your personal MCP URL from the dashboard.
 2. In Claude, go to **Settings → Connectors → Add custom connector**.
 3. Name it `QuizPlug` and paste your connector URL.
    > **Note:** Claude's web connectors require a public `https://` URL. If you're testing locally, expose port `3000` with a tunnel (`ngrok http 3000` or `cloudflared tunnel --url http://localhost:3000`) and use the `https://` tunnel URL, or deploy the app to Vercel first.
@@ -118,7 +120,7 @@ schema.sql             Database tables (users, quizzes, submissions)
 You can verify the MCP server without Claude using `curl`:
 
 ```bash
-curl -X POST "https://<your-app>/api/mcp?key=<your-key>" \
+curl -X POST "https://quizplug-volopay.vercel.app/api/mcp?key=<your-key>" \
   -H "content-type: application/json" \
   -H "accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
