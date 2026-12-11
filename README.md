@@ -12,6 +12,26 @@ There's no AI inside QuizPlug and no AI keys to configure—QuizPlug just handle
 
 ---
 
+## Screenshots
+
+| Teacher dashboard | Quiz editor (Claude's draft, editable) |
+|---|---|
+| ![Dashboard](docs/screenshots/02-dashboard.png) | ![Quiz editor](docs/screenshots/03-quiz-editor.png) |
+
+| Picture answer options | What students see |
+|---|---|
+| ![Option images in the editor](docs/screenshots/04-option-images.png) | ![Student quiz](docs/screenshots/05-student-quiz.png) |
+
+| Instant score with explanations | Class results |
+|---|---|
+| ![Student score](docs/screenshots/06-student-score.png) | ![Class results](docs/screenshots/07-class-results.png) |
+
+| Sign in | On a phone |
+|---|---|
+| ![Sign in](docs/screenshots/01-sign-in.png) | ![Mobile](docs/screenshots/08-mobile.png) |
+
+---
+
 ## How it works
 
 1. **Teacher signs up** on QuizPlug and gets a personal MCP connector URL from the dashboard.
@@ -49,6 +69,7 @@ lib/
   auth.ts              Password hashing, cookie sessions, and API key lookup
   db.ts                Postgres connection setup
 schema.sql             Database tables (users, quizzes, submissions)
+docs/screenshots/      Product screenshots used in this README
 ```
 
 ---
