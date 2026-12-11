@@ -41,3 +41,4 @@ button.danger { background: transparent; color: var(--bad); border-color: var(--
 code { background: #f0eee9; padding: 2px 6px; border-radius: 5px; font-size: 13px; word-break: break-all; }
 .error { color: var(--bad); }
 table { width: 100%; border-collapse: collapse; font-size: 15px; } td, th { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+button:disabled { opacity: .6; cursor: wait; }

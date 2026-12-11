@@ -24,3 +24,6 @@ create table if not exists submissions (
   total      int not null,
   created_at timestamptz default now()
 );
+
+-- One attempt per student name per quiz (case-insensitive).
+create unique index if not exists submissions_one_per_name on submissions (quiz_id, lower(name));

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { getQuiz, type Submission } from "@/lib/quiz";
 import { submitAnswers } from "../../actions";
+import { SubmitButton } from "./submit-button";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +15,11 @@ function OptionContent({ text, image }: { text: string; image?: string }) {
   );
 }
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ s?: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ s?: string; error?: string }> };
 
 export default async function TakeQuiz({ params, searchParams }: Props) {
   const { id } = await params;
-  const { s } = await searchParams;
+  const { s, error } = await searchParams;
   const quiz = await getQuiz(id);
   if (!quiz?.published) notFound();
 
@@ -52,6 +53,7 @@ export default async function TakeQuiz({ params, searchParams }: Props) {
     <form action={submitAnswers.bind(null, id)}>
       <h1>{quiz.title}</h1>
       <p className="muted">{quiz.questions.length} {quiz.questions.length === 1 ? "question" : "questions"}</p>
+      {error && <p className="notice error">{error}</p>}
       <label>Your name</label>
       <input type="text" name="name" required />
       {quiz.questions.map((q, i) => (
@@ -65,7 +67,7 @@ export default async function TakeQuiz({ params, searchParams }: Props) {
           ))}
         </div>
       ))}
-      <button>Submit answers</button>
+      <SubmitButton />
     </form>
   );
 }

@@ -118,8 +118,11 @@ export async function submitAnswers(id: string, form: FormData) {
 
   const answers = quiz.questions.map((_, i) => (form.has(`a${i}`) ? Number(form.get(`a${i}`)) : -1));
   const name = field(form, "name").slice(0, 80) || "Anonymous";
+  // The unique index on (quiz_id, lower(name)) also stops double-clicks from saving twice.
   const [sub] = await sql`insert into submissions (quiz_id, name, answers, score, total)
                           values (${id}, ${name}, ${sql.json(answers)}, ${grade(quiz.questions, answers)}, ${quiz.questions.length})
+                          on conflict (quiz_id, lower(name)) do nothing
                           returning id`;
+  if (!sub) redirect(`/q/${id}?error=${encodeURIComponent(`"${name}" has already submitted this quiz.`)}`);
   redirect(`/q/${id}?s=${sub.id}`);
 }
